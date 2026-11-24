@@ -68,3 +68,27 @@ def test_tenant_manifest_has_no_credentials():
     blob = json.dumps(body, ensure_ascii=False).lower()
     for forbidden in ("password", "secret", "token", "api_key", "apikey", "client_secret"):
         assert forbidden not in blob, forbidden
+
+
+def test_compose_has_no_public_default_endpoint():
+    """交付栈随包出厂：compose 里不许有公网默认地址。
+
+    2026-11-24 实测：`LLM_BASE_URL: ${LLM_BASE_URL:-https://token.finddatatech.cloud/v1}`
+    被 guard 判红（包内文件含公网硬依赖）。默认值留空才对——断网即 models:[]，
+    对话不可用而产品面照常；客户要对话就自己配内网网关或 BYOK。
+    """
+    import re
+    compose = (ERP / "content" / "stack" / "compose.yaml").read_text(encoding="utf-8")
+    hits = [m.group(0) for m in re.finditer(
+        r"https?://[a-zA-Z0-9.-]+\.(?:com|cloud|io|org|net)\b", compose)
+        if "example.com" not in m.group(0)]
+    assert hits == [], f"compose 含公网默认地址：{hits}"
+
+
+def test_delivery_stack_registers_the_three_required_services():
+    """postgres / paas / dsh-runtime 必须在注册表与 bundle 里都能点到。"""
+    registry = {c["name"] for c in _load("components.json")["components"]}
+    bundle = {c["name"] for c in _load("bundle.json")["components"]}
+    for name in ("postgres", "paas", "dsh-runtime"):
+        assert name in registry, f"{name} 未在注册表"
+        assert name in bundle, f"{name} 未入 bundle"

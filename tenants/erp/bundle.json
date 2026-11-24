@@ -1,6 +1,6 @@
 {
  "tenant": "erp",
- "version": "1.1.0",
+ "version": "1.2.0",
  "as_of": "2026-11-24",
  "components": [
   {
@@ -40,6 +40,42 @@
    "provenance": {
     "source": "tenant-manifest",
     "stable_id": "open_shop.py@fd-erp:09c54e7",
+    "as_of": "2026-11-24"
+   }
+  },
+  {
+   "name": "erp-delivery-stack",
+   "path": "content/stack/compose.yaml",
+   "provenance": {
+    "source": "delivery-stack",
+    "stable_id": "fd-appliance/tenants/erp/compose.yaml",
+    "as_of": "2026-11-24"
+   }
+  },
+  {
+   "name": "postgres",
+   "path": "content/stack/compose.yaml",
+   "provenance": {
+    "source": "delivery-stack",
+    "stable_id": "fd-appliance/tenants/erp/compose.yaml",
+    "as_of": "2026-11-24"
+   }
+  },
+  {
+   "name": "paas",
+   "path": "content/stack/compose.yaml",
+   "provenance": {
+    "source": "delivery-stack",
+    "stable_id": "fd-appliance/tenants/erp/compose.yaml",
+    "as_of": "2026-11-24"
+   }
+  },
+  {
+   "name": "dsh-runtime",
+   "path": "content/stack/compose.yaml",
+   "provenance": {
+    "source": "delivery-stack",
+    "stable_id": "fd-appliance/tenants/erp/compose.yaml",
     "as_of": "2026-11-24"
    }
   }

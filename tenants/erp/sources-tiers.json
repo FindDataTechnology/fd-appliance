@@ -41,6 +41,12 @@
    "tier": "ship_with",
    "offline_availability": "店面租户清单随包：装后据此开张（建 schema + 数据根）。清单不含任何凭据——收款凭据按 BYOK 由商家自持注入",
    "update_mode": "全量包换代；改清单 = 新版本包"
+  },
+  {
+   "source": "delivery-stack",
+   "tier": "ship_with",
+   "offline_availability": "机房交付栈（compose：postgres + kernel + paas，dsh 随 paas 镜像）随包。镜像按 task 3.3 本地产出、装现场只 load tar；LLM 默认值留空，断网即 models:[]，对话不可用而产品面照常",
+   "update_mode": "全量包换代；栈形态变更须升 bundle.version 并重出包"
   }
  ]
 }

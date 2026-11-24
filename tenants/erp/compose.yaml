@@ -107,8 +107,12 @@ services:
       #                 平台的凭证重写会把它写到这个名字上（以及 DEEPSEEK_API_KEY），
       #                 下一个模型请求即用客户的额度
       #   DEFAULT_MODEL 必须在该网关的模型清单里（词元上是 deepseek-v4.1-flash）
+      # LLM 是 cloud_locked：**默认值留空**，不写任何公网地址。
+      # 写成 `${X:-https://<公网>` 会让整机包自相矛盾——compose 随包出厂，而守卫
+      # （appliance_packer/guard.py）按「包内文件不得含公网硬依赖」判红，这条默认值
+      # 正是它抓到的第一处。断网/不配即 models:[]，对话不可用但产品面照常（如实降级）。
       LLM_API_KEY: ${LLM_API_KEY:-}
-      LLM_BASE_URL: ${LLM_BASE_URL:-https://token.finddatatech.cloud/v1}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
       DEFAULT_MODEL: ${DEFAULT_MODEL:-deepseek-v4.1-flash}
     volumes:
       - ${APPLIANCE_DATA_DIR:-./data}:/data

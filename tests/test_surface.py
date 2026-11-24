@@ -87,11 +87,27 @@ def test_unregistered_optional_needs_when(tmp_path):
 
 
 @pytest.mark.parametrize("tenant", ["erp", "crossborder"])
-def test_real_tenants_are_red_today(tenant):
-    """真实租户此刻只有服务与资产，判据必须判红——这是判据能红的证明本身。"""
+def test_real_tenants_surface_verdict_is_reported(tenant):
+    """真实租户的 verdict 必须**判得出**（不许空转），且红时要给出原因。
+
+    这条原先写的是 `assert not report.ok`——把「当时所有租户都红」固化成了期望。
+    erp 在 2026-11-24 把交付栈（compose: postgres + kernel + paas）真正入包后转为通过，
+    断言随之失效。教训：**不要用「当前是坏的」当断言**，那是把缺陷写成了标准；
+    该断言的是「闸会给出判定，且判红时点名缺的是可登录的产品面」。
+    """
     root = Path(__file__).resolve().parents[1] / "tenants" / tenant
     if not root.is_dir():
         pytest.skip(f"tenant {tenant} not present")
     report = check_product_surface(root)
-    assert not report.ok
-    assert any("可登录的产品面" in v for v in report.violations)
+    assert report.required, f"{tenant} 的 minimal_form.required 为空，闸无法判定"
+    if not report.ok:
+        assert any("可登录的产品面" in v or "最小可用形态" in v
+                   for v in report.violations), report.violations
+
+
+def test_erp_pack_is_deliverable_today():
+    """erp 是当前唯一能给出可登录产品面的租户——这条守住它，别再退回只发服务与资产。"""
+    root = Path(__file__).resolve().parents[1] / "tenants" / "erp"
+    report = check_product_surface(root)
+    assert report.ok, report.violations
+    assert "paas" in report.present and "postgres" in report.present

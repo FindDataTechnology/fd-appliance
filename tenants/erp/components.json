@@ -51,13 +51,19 @@
    "name": "postgres",
    "kind": "service",
    "class": "packable",
-   "note": "客户机房本地 PostgreSQL：账本内核 + 壹座会话/配置的持久化底座（首版同实例分库，客户有 DBA 时可拆）。容器化随包；备份沿用 erp-ledger-backup 的路子做一键脚本；不做主从/高可用，与 vertical-appliance-delivery 既有验收对齐"
+   "note": "客户机房本地 PostgreSQL：账本内核 + 壹座会话/配置的持久化底座（首版同实例分库，客户有 DBA 时可拆）。容器化随包；备份沿用 erp-ledger-backup 的路子做一键脚本；不做主从/高可用，与 vertical-appliance-delivery 既有验收对齐",
+   "scan_files": [
+    "content/stack/compose.yaml"
+   ]
   },
   {
    "name": "paas",
    "kind": "product",
    "class": "packable",
-   "note": "壹座产品宿主（单进程 server.js + dsh 运行时 + web/dist）：客户能登录、能对话、能看团队运行态的唯一边界。与共享部署同一份代码，机房版只差部署形态（AUTH_MODE 本地或客户 IdP、PLATFORM_DATA_DIR 指客户盘、租户为常量），不叉第二套界面"
+   "note": "壹座产品宿主（单进程 server.js + dsh 运行时 + web/dist）：客户能登录、能对话、能看团队运行态的唯一边界。与共享部署同一份代码，机房版只差部署形态（AUTH_MODE 本地或客户 IdP、PLATFORM_DATA_DIR 指客户盘、租户为常量），不叉第二套界面",
+   "scan_files": [
+    "content/stack/compose.yaml"
+   ]
   },
   {
    "name": "shop-storefront-html",
@@ -75,6 +81,24 @@
    "note": "店面租户清单（tenant_id / 店面名 / 零售渠道 / 结算方式 / 收款账户指向 / 履约方式）。开张入口：fd-erp/tools/open_shop.py",
    "scan_files": [
     "content/storefront/tenant-manifest.json"
+   ]
+  },
+  {
+   "name": "erp-delivery-stack",
+   "kind": "stack",
+   "class": "packable",
+   "note": "机房交付栈（compose：postgres + kernel + paas 三服务，dsh 随 paas 镜像）。这是「可登录产品面」的载体——只含服务与数据的包不算产品，栈才是",
+   "scan_files": [
+    "content/stack/compose.yaml"
+   ]
+  },
+  {
+   "name": "dsh-runtime",
+   "kind": "runtime",
+   "class": "packable",
+   "note": "dsh 执行宿主：随 paas 镜像内的 server.js 一同发布，compose 里没有单独 service（provided_by paas）",
+   "scan_files": [
+    "content/stack/compose.yaml"
    ]
   }
  ],
