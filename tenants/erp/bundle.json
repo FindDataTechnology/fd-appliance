@@ -1,21 +1,47 @@
 {
-  "tenant": "erp",
-  "version": "1.0.0",
-  "as_of": "2026-11-07",
-  "components": [
-    {
-      "name": "erp-ledger-kernel",
-      "path": "content/erp-ledger-kernel.README.md"
-    },
-    {
-      "name": "erp-chart-of-accounts-seed",
-      "path": "content/chart-of-accounts.seed.json",
-      "provenance": {"source": "erp-coa-baseline", "stable_id": "erp.coa.minimal.generic.v1", "as_of": "2026-11-07"}
-    },
-    {
-      "name": "erp-fx-baseline",
-      "path": "content/fx-baseline.seed.json",
-      "provenance": {"source": "erp-fx-baseline", "stable_id": "erp.fx.baseline.ecb-exr.12m", "as_of": "2026-11-07"}
-    }
-  ]
+ "tenant": "erp",
+ "version": "1.1.0",
+ "as_of": "2026-11-24",
+ "components": [
+  {
+   "name": "erp-ledger-kernel",
+   "path": "content/erp-ledger-kernel.README.md"
+  },
+  {
+   "name": "erp-chart-of-accounts-seed",
+   "path": "content/chart-of-accounts.seed.json",
+   "provenance": {
+    "source": "erp-coa-baseline",
+    "stable_id": "erp.coa.minimal.generic.v1",
+    "as_of": "2026-11-07"
+   }
+  },
+  {
+   "name": "erp-fx-baseline",
+   "path": "content/fx-baseline.seed.json",
+   "provenance": {
+    "source": "erp-fx-baseline",
+    "stable_id": "erp.fx.baseline.ecb-exr.12m",
+    "as_of": "2026-11-07"
+   }
+  },
+  {
+   "name": "shop-storefront-html",
+   "path": "content/storefront/index.html",
+   "provenance": {
+    "source": "storefront-static",
+    "stable_id": "gen_storefront.py@fd-erp:c02a688",
+    "as_of": "2026-11-24"
+   }
+  },
+  {
+   "name": "shop-tenant-manifest",
+   "path": "content/storefront/tenant-manifest.json",
+   "provenance": {
+    "source": "tenant-manifest",
+    "stable_id": "open_shop.py@fd-erp:09c54e7",
+    "as_of": "2026-11-24"
+   }
+  }
+ ]
 }
