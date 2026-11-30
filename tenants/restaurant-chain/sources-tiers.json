@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "source": "erp-template-assets",
+      "tier": "ship_with",
+      "offline_availability": "餐饮对账模板四件套（日结舰队模板 + 连接器 pack + 科目映射 pack + 报表 preset）随全量包入包，断网即可装载模板与跑 synthetic 演示；模板层零直连库表，账务经内核 8 工具",
+      "update_mode": "全量包换代（v 递增）；映射 pack 可独立升级（替换映射不改账）"
+    },
+    {
+      "source": "merchant-pos-flows",
+      "tier": "customer_collects",
+      "offline_availability": "不随包：门店 POS 日流水装后由客户完成厂商授权接入（首个厂商由首单客户决定）；未适配厂商走导出文件通道，不以人工补录冒充自动接入",
+      "update_mode": "客户侧 POS BYOK 适配器自采，我方不代持凭证"
+    },
+    {
+      "source": "merchant-byok-credentials",
+      "tier": "customer_collects",
+      "offline_availability": "不随包：BYOK 凭证（POS 逐店授权 + 微信支付/支付宝/美团商户侧）为客户自持，永不出包；经环境变量注入运行进程，零落库零日志",
+      "update_mode": "客户自持凭证 + 环境变量注入（我方不代持、不运输、不存储）"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "tenant": "supply-chain",
+  "version": "1.0.0",
+  "as_of": "2026-11-07",
+  "components": [
+    {
+      "name": "sc-fleet-templates-warehousing",
+      "path": "content/fleet/warehousing-fleet.json"
+    },
+    {
+      "name": "sc-erp-connector-pack",
+      "path": "content/erp-templates/supply-chain-connector-pack.json"
+    },
+    {
+      "name": "sc-erp-account-mapping-pack",
+      "path": "content/erp-templates/supply-chain-account-mapping-pack.json"
+    },
+    {
+      "name": "sc-erp-report-preset",
+      "path": "content/erp-templates/supply-chain-report-preset.json"
+    },
+    {
+      "name": "sc-erp-pricing-rules-pack",
+      "path": "content/erp-templates/supply-chain-pricing-rules-pack.json"
+    },
+    {
+      "name": "sc-erp-pagesets-pack",
+      "path": "content/pagesets/supply-chain-pagesets-pack.json"
+    }
+  ]
+}

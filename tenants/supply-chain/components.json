@@ -1,0 +1,53 @@
+{
+  "components": [
+    {
+      "name": "sc-fleet-templates-warehousing",
+      "kind": "fleet",
+      "class": "packable",
+      "note": "仓配分销舰队模板（巡检/核对/拍板三岗错峰 06:10/06:40/07:20，账实一致差异清单驱动；编排层零写 WMS/门户，确认门只在拍板岗）",
+      "scan_files": ["content/fleet/warehousing-fleet.json"]
+    },
+    {
+      "name": "sc-erp-connector-pack",
+      "kind": "erp-template",
+      "class": "packable",
+      "note": "仓配分销连接器 pack（金蝶云星空/WMS/支付渠道/供应商门户/承运商门户绑定契约与只读+留痕面；BYOK 装后注入不入包，provider 实现归萬星连接器）",
+      "scan_files": ["content/erp-templates/supply-chain-connector-pack.json"]
+    },
+    {
+      "name": "sc-erp-account-mapping-pack",
+      "kind": "erp-template",
+      "class": "packable",
+      "note": "仓配分销科目映射 pack（呈现层对齐内核通用科目最小集；替换映射不改账）",
+      "scan_files": ["content/erp-templates/supply-chain-account-mapping-pack.json"]
+    },
+    {
+      "name": "sc-erp-report-preset",
+      "kind": "erp-template",
+      "class": "packable",
+      "note": "仓配分销报表 preset（四组报表 + 指标口径单一出处 + 阈值预警派处置任务；无资金执行面）",
+      "scan_files": ["content/erp-templates/supply-chain-report-preset.json"]
+    },
+    {
+      "name": "sc-erp-pricing-rules-pack",
+      "kind": "erp-template",
+      "class": "packable",
+      "note": "仓配分销取价规则 pack（客户价/活动价/券三层规则带生效期与出处 rate_source；种子演示口径，实施按客户价格政策替换）",
+      "scan_files": ["content/erp-templates/supply-chain-pricing-rules-pack.json"]
+    },
+    {
+      "name": "sc-erp-pagesets-pack",
+      "kind": "erp-template",
+      "class": "packable",
+      "note": "仓配分销页面集 pack（UE 订货台/SE 业务员台/SP 供应商台/CP 承运商台四端页面契约；页面实施归壹座底座 paas 根）",
+      "scan_files": ["content/pagesets/supply-chain-pagesets-pack.json"]
+    },
+    {
+      "name": "token-gateway-openai",
+      "kind": "llm",
+      "class": "cloud_locked",
+      "substitute": "客户自带内网 LLM 网关（装后配置，不入包）",
+      "note": "公网大模型网关：客户机房不可用，严禁随包"
+    }
+  ]
+}

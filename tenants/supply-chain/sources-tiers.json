@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "source": "erp-template-assets",
+      "tier": "ship_with",
+      "offline_availability": "仓配分销模板四件套 + 扩展件（舰队蓝图 + 连接器/科目映射/报表 preset/取价规则/页面集 pack）随全量包入包，断网即可装载模板与跑演示；模板层零直连库表，账务全部经内核工具面确认车道",
+      "update_mode": "全量包换代（v 递增）；各 pack 可独立升级（替换映射/规则不改账）"
+    },
+    {
+      "source": "wms-inventory-snapshots",
+      "tier": "customer_collects",
+      "offline_availability": "不随包：客户 WMS 库存快照与出入库事件装后由客户接入（客户 WMS 无目录 provider，按连接器 SDK 新增，open-connector-mt 立项）；编排层只读快照，零写 WMS，我方不代持数据",
+      "update_mode": "客户侧连接器自采（日终快照 + 事件回传），我方不代持、不落库于我方系统"
+    },
+    {
+      "source": "merchant-byok-credentials",
+      "tier": "customer_collects",
+      "offline_availability": "不随包：BYOK 凭证（ERP_BYOK_KINGDEE_* / ERP_BYOK_WMS_* / ERP_BYOK_PAY_* / ERP_BYOK_SUPPLIER_PORTAL_* / ERP_BYOK_CARRIER_*）为客户自持，永不出包；经环境变量注入运行进程，零落库零日志",
+      "update_mode": "客户自持凭证 + 环境变量注入（我方不代持、不运输、不存储）"
+    }
+  ]
+}

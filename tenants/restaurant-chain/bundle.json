@@ -1,0 +1,23 @@
+{
+  "tenant": "restaurant-chain",
+  "version": "1.0.0",
+  "as_of": "2026-11-07",
+  "components": [
+    {
+      "name": "rest-fleet-templates-dailyclose",
+      "path": "content/fleet/dailyclose-fleet.json"
+    },
+    {
+      "name": "rest-erp-connector-pack",
+      "path": "content/erp-templates/restaurant-connector-pack.json"
+    },
+    {
+      "name": "rest-erp-account-mapping-pack",
+      "path": "content/erp-templates/restaurant-account-mapping-pack.json"
+    },
+    {
+      "name": "rest-erp-report-preset",
+      "path": "content/erp-templates/restaurant-report-preset.json"
+    }
+  ]
+}

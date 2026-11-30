@@ -1,0 +1,30 @@
+# 真镜像 override —— 用**在役**的 paas 与内核镜像跑整栈（而不是 ci/stub）。
+#
+# 这是 4.1/4.2/4.3 的前提：那三条要验的是「装完之后客户能登录、能建队、能读账」，
+# 用 stub 验不了登录面。镜像必须是真镜像，且必须是**现网那份**——拿别的 tag 验
+# 等于验了一份不存在的交付物。
+#
+# 与 ci/offline-override.yaml 的区别：
+#   offline-override —— paas/kernel 换成 ci/stub，验的是「编排与断网」这件事本身
+#   real-images      —— paas/kernel 用 ccr 上的真镜像，验的是「交付物本身」
+#
+# 用法（先 docker login ccr，且在能出网/有 internal 网络的机器上）：
+#   docker compose -f compose.yaml -f real-images.override.yaml up -d --wait
+
+services:
+  kernel:
+    image: ccr.ccs.tencentyun.com/finddata-business/fd-erp-ledger-mcp:sha-c06a477
+    build: !reset null
+
+  kernel-serve:
+    image: ccr.ccs.tencentyun.com/finddata-business/fd-erp-ledger-mcp:sha-c06a477
+    build: !reset null
+
+  paas:
+    image: ccr.ccs.tencentyun.com/law-bench/platform:sha-92a2ae1
+    build: !reset null
+    environment:
+      # 真 paas 镜像要 LLM 才能对话。4.2 的「对话」这一环需要它；
+      # 没有就在这一步如实失败，而不是把「没配模型」当成产品面问题。
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}

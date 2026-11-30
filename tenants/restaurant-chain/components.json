@@ -1,0 +1,39 @@
+{
+  "components": [
+    {
+      "name": "rest-fleet-templates-dailyclose",
+      "kind": "fleet",
+      "class": "packable",
+      "note": "餐饮门店日结舰队模板（日结巡检/核对/拍板三岗，多门店错峰；add-erp-vertical-templates 四件套之一）",
+      "scan_files": ["content/fleet/dailyclose-fleet.json"]
+    },
+    {
+      "name": "rest-erp-connector-pack",
+      "kind": "erp-template",
+      "class": "packable",
+      "note": "餐饮对账连接器 pack（POS BYOK 适配器框架 + 收款渠道商户侧框架面；厂商适配器与渠道凭据装后逐店开通，不入包）",
+      "scan_files": ["content/erp-templates/restaurant-connector-pack.json"]
+    },
+    {
+      "name": "rest-erp-account-mapping-pack",
+      "kind": "erp-template",
+      "class": "packable",
+      "note": "餐饮科目映射 pack（门店营业收入/平台佣金对齐内核通用科目；替换映射不改账）",
+      "scan_files": ["content/erp-templates/restaurant-account-mapping-pack.json"]
+    },
+    {
+      "name": "rest-erp-report-preset",
+      "kind": "erp-template",
+      "class": "packable",
+      "note": "餐饮报表 preset（日报三段/佣金核对/分成核对单/映射看板；无资金执行面）",
+      "scan_files": ["content/erp-templates/restaurant-report-preset.json"]
+    },
+    {
+      "name": "token-gateway-openai",
+      "kind": "llm",
+      "class": "cloud_locked",
+      "substitute": "客户自带内网 LLM 网关（装后配置，不入包）",
+      "note": "公网大模型网关：客户机房不可用，严禁随包"
+    }
+  ]
+}
